@@ -1,73 +1,186 @@
-# Airport Passenger Forecast Dashboard
+# Airport Analytics Dashboard - Interview Project
 
-A professional dashboard project demonstrating **SQL-based data aggregation** and **Svelte visualizations** for airport passenger predictions.
+## 🎯 Project Overview
+
+A professional airport passenger analytics dashboard built for technical interview demonstration. Visualizes predicted passenger data and flight information for KLIA (Kuala Lumpur International Airport) with interactive charts and SQL query demonstrations.
+
+## 📋 Interview Questions Addressed
+
+### 1. **Data Linking Strategy**
+> *"How would you link all our flight data with the predicted passenger numbers?"*
+
+**Solution:** 
+- SQL JOIN on `FLIGHTNO` (with space removal) and `FLIGHT_DATETIME`
+- Pre-processed CSV data with proper relationships
+- Live SQL query demonstration in dashboard
+
+### 2. **Top 5 Continents Visualization**
+> *"Can you find the top 5 continents with the most predicted passengers on 14 Jun 2025?"*
+
+**Solution:**
+- **Chart:** Bar Chart with color-coded continents
+- **Data:** Aggregated by continent with passenger totals
+- **Features:** Hover tooltips, responsive design
+
+### 3. **Daily Passenger Trends**
+> *"Can you show daily total of all predicted passengers in suitable chart?"*
+
+**Solution:**
+- **Chart:** Line Chart with area fill
+- **Data:** Daily aggregated passenger totals
+- **Features:** Smooth curves, date formatting, trend visualization
+
+### 4. **Hourly Terminal Traffic Analysis**
+> *"How can we show the predicted passenger traffic for each terminal, hour by hour on 14 Jun 2025?"*
+
+**Solution:**
+- **Chart:** Stacked Bar Chart (KLIA vs KLIA2)
+- **Data:** Hourly breakdown by terminal
+- **Features:** 24-hour timeline, terminal comparison, interactive legend
+
+## 🛠 Technical Stack
+
+- **Frontend:** Svelte 5 + SvelteKit
+- **Charts:** Chart.js (direct implementation)
+- **Styling:** Tailwind CSS
+- **Build:** Vite + pnpm
+- **Language:** TypeScript
+
+## 🚀 Quick Start
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start development server
+pnpm run dev
+
+# Open http://localhost:5173
+```
+
+## 📊 Dashboard Features
+
+### **Three Main Sections:**
+
+#### 1. **📈 Interactive Charts**
+- Top 5 Continents (Bar Chart)
+- Daily Passenger Totals (Line Chart) 
+- Hourly Terminal Traffic (Stacked Bar Chart)
+- Professional styling with hover tooltips
+- Responsive design for all screen sizes
+
+#### 2. **📋 Raw Data Viewer**
+- Toggle-able CSV data display
+- Clean table format (not JSON)
+- First 20 rows with scroll indicators
+- Professional styling with alternating row colors
+
+#### 3. **💻 SQL Queries & Results** *(NEW)*
+- **4 Complete SQL Queries** with syntax highlighting
+- **Live Data Results** showing query outputs
+- **Professional Presentation** for interview discussions
+- **Query Types:**
+  - Flight Data JOIN with Predicted Passengers
+  - Top 5 Continents Aggregation
+  - Daily Totals Grouping
+  - Hourly Terminal Traffic Analysis
+
+### **Professional UI/UX**
+- Enterprise-grade design (Power BI/Tableau inspired)
+- Card-based layout with subtle shadows
+- Consistent color palette and typography
+- Mobile-responsive grid system
+- Loading states and error handling
+
+## 📁 Project Structure
+
+```
+airport-v2/
+├── src/
+│   ├── lib/
+│   │   └── Dashboard.svelte    # Main component (887 lines)
+│   ├── routes/
+│   │   └── +page.svelte       # App entry point
+│   └── app.html               # HTML template
+├── static/data/               # CSV datasets
+│   ├── top5_continents.csv
+│   ├── daily_totals.csv
+│   ├── hourly_terminal.csv
+│   ├── PredictedPax_Table.csv
+│   └── FlightData_Table.csv
+└── package.json
+```
+
+## 🔧 Key Implementation Details
+
+### **Data Processing**
+- Parallel CSV fetching for optimal performance
+- Custom CSV parser with proper type handling
+- Date formatting for DD/MM/YYYY format
+- SQL query simulation with real data
+
+### **Chart Management**
+- Direct Chart.js implementation (Svelte 5 compatible)
+- Proper lifecycle management (create/destroy)
+- Memory leak prevention
+- Responsive canvas rendering
+
+### **Code Quality**
+- TypeScript with full type safety
+- Comprehensive comments for interview discussion
+- Error handling and validation
+- Professional code organization
+
+## 🎨 Design Philosophy
+
+- **Clean & Minimal:** Professional enterprise aesthetic
+- **Data-First:** Charts optimized for data interpretation
+- **Interview-Ready:** Clear code structure for technical discussions
+- **Responsive:** Works on desktop, tablet, and mobile
+
+## 📈 SQL Query Examples
+
+```sql
+-- Top 5 Continents Query
+SELECT 
+    f.CONTINENT,
+    SUM(p.PREDICTED_PAX) AS total_passengers
+FROM flightdata f
+JOIN PredictedPax p
+  ON REPLACE(f.FLIGHTNO,' ','') = p.FLIGHT_NO
+ AND DATE(f.FLIGHT_DATETIME) = p.FLIGHT_DATE
+WHERE DATE(f.FLIGHT_DATETIME) = '2025-06-14'
+GROUP BY f.CONTINENT
+ORDER BY total_passengers DESC
+LIMIT 5;
+```
+
+## 🤝 Interview Discussion Points
+
+### **Technical Decisions**
+- Why Svelte 5 over React/Vue?
+- Why Chart.js over D3.js?
+- Why Tailwind CSS for styling?
+- Client-side vs server-side data processing
+
+### **Architecture Questions**
+- Scalability for large datasets
+- Real-time data updates
+- Performance optimization strategies
+- Testing approach for chart components
+
+### **Business Logic**
+- Data validation and quality assurance
+- Mobile user experience
+- Error handling and fallbacks
+- Future enhancement roadmap
+
+## 📞 Contact
+
+**Developer:** Irman Wafi  
+**Project:** Technical Interview Demonstration  
+**Focus:** Data Visualization & Analytics
 
 ---
 
-## Overview
-This project shows how to transform raw flight and passenger prediction data into actionable insights. It combines **SQL** for data processing and **Svelte** for interactive frontend visualizations. The goal is to analyze and visualize predicted passenger traffic at airports for specific dates and terminals.
-
----
-
-## Workflow
-
-1. **Import Raw Data**  
-   - `flights.csv` and `predicted_passengers.csv` are loaded into a MySQL database.
-
-2. **Data Processing with SQL**  
-   - Join flights with predicted passengers using `(flight_number, date)`.  
-   - Aggregate data for different analyses: top continents, daily totals, hourly traffic per terminal.  
-   - Example queries:
-     - Top 5 continents on 14 June 2025  
-     - Daily total passengers  
-     - Hourly passenger traffic per terminal on 14 June 2025
-
-3. **Export Query Results**  
-   - Each query result exported as a small CSV for visualization.
-
-4. **Visualization in Svelte**  
-   - Load exported CSVs into Svelte.  
-   - Render charts using **Chart.js** or **D3.js**.  
-   - Provides interactive visualizations for easy insights.
-
----
-
-## Reports
-
-| Report | Description |
-|--------|-------------|
-| Top 5 Continents | Shows the continents with the highest predicted passengers on 14 Jun 2025 |
-| Daily Totals | Displays total predicted passengers per day |
-| Hourly Terminal Traffic | Hour-by-hour passenger count for each terminal on 14 Jun 2025 |
-
----
-
-## Tools & Technologies
-- **MySQL** – Data aggregation and SQL queries  
-- **Svelte** – Frontend dashboard framework  
-- **Chart.js / D3.js** – Interactive visualizations  
-- **CSV** – Data import/export format
-
----
-
-## Key Skills Demonstrated
-- Data modeling and table joins in SQL  
-- Aggregation and grouping for business insights  
-- Data visualization in a modern frontend framework  
-- Clear workflow from raw data → processed data → interactive dashboard
-
----
-
-## Usage
-1. Clone the repo.  
-2. Place raw CSVs in the `/data` folder.  
-3. Import CSVs into MySQL and run the SQL queries provided.  
-4. Export query results into `/data/results`.  
-5. Open `Svelte` project and load the CSVs into charts.  
-6. Start the Svelte app to see interactive dashboards.
-
----
-
-## Project Notes
-- Designed as a demo for **interview purposes**, showing both **SQL proficiency** and **frontend visualization skills**.  
-- Can be extended with live database connections or additional visualization types in a production environment.
+**Built with ❤️ for technical excellence and professional presentation**
