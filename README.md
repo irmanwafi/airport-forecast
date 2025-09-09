@@ -1,4 +1,4 @@
-# Airport Analytics Dashboard - Interview Project
+# Airport Analytics Dashboard
 
 ## 🎯 Project Overview
 
@@ -154,33 +154,8 @@ GROUP BY f.CONTINENT
 ORDER BY total_passengers DESC
 LIMIT 5;
 ```
-
-## 🤝 Interview Discussion Points
-
-### **Technical Decisions**
-- Why Svelte 5 over React/Vue?
-- Why Chart.js over D3.js?
-- Why Tailwind CSS for styling?
-- Client-side vs server-side data processing
-
-### **Architecture Questions**
-- Scalability for large datasets
-- Real-time data updates
-- Performance optimization strategies
-- Testing approach for chart components
-
-### **Business Logic**
-- Data validation and quality assurance
-- Mobile user experience
-- Error handling and fallbacks
-- Future enhancement roadmap
-
 ## 📞 Contact
 
 **Developer:** Irman Wafi  
 **Project:** Technical Interview Demonstration  
 **Focus:** Data Visualization & Analytics
-
----
-
-**Built with ❤️ for technical excellence and professional presentation**
